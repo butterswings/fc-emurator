@@ -65,6 +65,16 @@ cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/debug
 ```
 
+To build with MinGW-w64 GCC instead of Ninja, use the `mingw-release` preset (MinGW Makefiles generator, `mingw32-make`; ccache auto-detection for SDL is turned off so the build does not depend on a writable global ccache directory):
+
+```bash
+cmake --preset mingw-release
+cmake --build --preset mingw-release
+# → build/mingw-release/fc_emulator.exe
+```
+
+The MinGW executable needs `libgcc_s_seh-1.dll`, `libstdc++-6.dll` and `libwinpthread-1.dll` next to it; copies live in `release/windows/`.
+
 > **Note**: ROMs must be in iNES (`.nes`) format. If a ROM file is actually a ZIP archive
 > (common with older downloads), extract it first — the real `.nes` file is inside.
 
